@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Gilang Ardhi — Creative Frontend Developer crafting snappy, tactile, and joyful web interfaces.">
+  <title>Gilang — Creative Frontend Developer</title>
+
+  <!-- Fonts: Plus Jakarta Sans, Poppins, Spline Sans Mono & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&family=Spline+Sans+Mono:wght@500;600&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+    rel="stylesheet">
+
+  <!-- Tailwind CSS CDN + Design System Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'leaf-green': '#62C04E',
+            'leaf-green-glow': '#8CE874',
+            'on-leaf-green': '#052908',
+            'deep-teal': '#0F5257',
+            'on-deep-teal': '#FFFFFF',
+            'skill-orange': '#C2410C',
+            'skill-orange-soft': '#FFEDE6',
+            'skill-brown': '#784F30',
+            'skill-brown-soft': '#F5ECE5',
+            'skill-teal': '#0B7E74',
+            'skill-teal-soft': '#E2FBF8',
+            'skill-blue': '#0369A1',
+            'skill-blue-soft': '#E5F5FE',
+            'sparkle-gold': '#FACC15',
+            'light-primary': '#003A3E',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#0F5257',
+            'light-on-primary-container': '#E0F7F9',
+            'light-secondary': '#0B6E00',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#96F77D',
+            'light-on-secondary-container': '#063D00',
+            'light-tertiary': '#9D4300',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFDBCA',
+            'light-on-tertiary-container': '#552100',
+            'light-error': '#BA1A1A',
+            'light-background': '#FBF9F4',
+            'light-on-background': '#1B1C19',
+            'light-surface': '#FBF9F4',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F5F3EE',
+            'light-surface-container': '#F0EEE9',
+            'light-surface-container-high': '#EAE8E3',
+            'light-on-surface': '#1B1C19',
+            'light-on-surface-variant': '#474744',
+            'light-outline': '#707979',
+            'light-outline-variant': '#D5DDDD',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '24px',
+            '2xl': '32px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '80px',
+            'page-margin': '32px',
+          },
+          maxWidth: {
+            'container': '1200px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Poppins"', 'sans-serif'],
+            'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'mono': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '800' }],
+            'display-lg-mobile': ['36px', { lineHeight: '42px', letterSpacing: '-0.85px', fontWeight: '800' }],
+            'headline-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1px', fontWeight: '800' }],
+            'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+          },
+          boxShadow: {
+            'ambient': '0 14px 36px -12px rgba(0, 58, 62, 0.14), 0 4px 14px -4px rgba(27, 28, 25, 0.06)',
+            'ambient-lg': '0 22px 48px -16px rgba(0, 58, 62, 0.22), 0 8px 20px -8px rgba(27, 28, 25, 0.08)',
+            'sticker': '0 18px 36px -10px rgba(0, 58, 62, 0.24), 0 4px 12px rgba(0, 0, 0, 0.08)',
+          },
+          transitionTimingFunction: {
+            'squish-press': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+            'card-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+            'scroll-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+            'nav-pill': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- GSAP + ScrollTrigger + Lenis Smooth Scroll CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+
+  <style>
+    html {
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      background-color: #FBF9F4;
+      color: #1B1C19;
+      overflow-x: clip;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    /* Preloader circular mask reveal */
+    #preloader {
+      clip-path: circle(150% at 50% 50%);
+      will-change: clip-path, opacity;
+      transition: clip-path 0.72s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.4s ease 0.38s;
+    }
+
+    #preloader.is-done {
+      clip-path: circle(0% at 50% 50%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    @keyframes preloaderPieceA {
+      0% {
+        transform: translate(-28px, -20px) rotate(-22deg) scale(0.45);
+        opacity: 0;
+      }
+
+      65% {
+        transform: translate(0, 0) rotate(5deg) scale(1.1);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes preloaderPieceB {
+      0% {
+        transform: translate(28px, 20px) rotate(22deg) scale(0.45);
+        opacity: 0;
+      }
+
+      65% {
+        transform: translate(0, 0) rotate(-4deg) scale(1.08);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes orbitSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes floatBobCss {
+
+      0%,
+      100% {
+        transform: translateY(0px) rotate(-0.5deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(1.2deg);
+      }
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        transform: scale(0.8) rotate(0deg);
+        opacity: 0.65;
+      }
+
+      50% {
+        transform: scale(1.18) rotate(18deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes stickerWiggle {
+      0% {
+        transform: rotate(0deg) scale(1);
+      }
+
+      25% {
+        transform: rotate(-4deg) scale(1.05);
+      }
+
+      50% {
+        transform: rotate(4deg) scale(1.06);
+      }
+
+      75% {
+        transform: rotate(-2deg) scale(1.04);
+      }
+
+      100% {
+        transform: rotate(0deg) scale(1.03);
+      }
+    }
+
+    .preloader-a {
+      animation: preloaderPieceA 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .preloader-b {
+      animation: preloaderPieceB 0.55s 0.1s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+
+    .animate-orbit-slow {
+      animation: orbitSpin 22s linear infinite;
+    }
+
+    .animate-twinkle {
+      animation: twinkle 2.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    .hero-bob-fallback {
+      animation: floatBobCss 4.2s ease-in-out infinite;
+    }
+
+    .sticker-cutout {
+      border: 6px solid #FBF9F4;
+      box-shadow: 0 18px 36px -10px rgba(0, 58, 62, 0.24), 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .sticker-wiggle {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sticker-wiggle:hover {
+      animation: stickerWiggle 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Tactile button squish-press */
+    .btn-squish {
+      transition:
+        transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        background-color 220ms ease,
+        border-color 220ms ease,
+        box-shadow 220ms ease,
+        color 220ms ease;
+    }
+
+    .btn-squish:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-squish:active {
+      transform: scale(0.96) translateY(0px);
+    }
+
+    /* Card hover lift & playful 1-2 deg tilt */
+    .tilt-card {
+      will-change: transform;
+      transition:
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tilt-card-left:hover {
+      transform: translateY(-8px) rotate(-1.5deg);
+    }
+
+    .tilt-card-right:hover {
+      transform: translateY(-8px) rotate(1.5deg);
+    }
+
+    /* Elemental skill pillar hover glows */
+    .skill-card-orange:hover {
+      border-color: #C2410C;
+      box-shadow: 0 20px 40px -12px rgba(194, 65, 12, 0.28);
+    }
+
+    .skill-card-brown:hover {
+      border-color: #784F30;
+      box-shadow: 0 20px 40px -12px rgba(120, 79, 48, 0.28);
+    }
+
+    .skill-card-teal:hover {
+      border-color: #0B7E74;
+      box-shadow: 0 20px 40px -12px rgba(11, 126, 116, 0.28);
+    }
+
+    .skill-card-blue:hover {
+      border-color: #0369A1;
+      box-shadow: 0 20px 40px -12px rgba(3, 105, 161, 0.28);
+    }
+
+    /* Project card subtle hover shadow */
+    .project-card:hover {
+      box-shadow: 0 24px 48px -14px rgba(0, 30, 32, 0.42);
+    }
+
+    /* Scroll-linked bio word color reveal (muted gray -> crisp charcoal) */
+    .bio-word {
+      color: #B4B5B0;
+      transition: color 0.16s ease-out;
+    }
+
+    .bio-word.is-lit {
+      color: #1B1C19;
+    }
+
+    /* Navbar Morph Liquid Glass */
+    #site-header {
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 0 16px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (min-width: 768px) {
+      #site-header {
+        padding: 0 32px;
+      }
+    }
+
+    #site-header.scrolled {
+      top: 16px;
+      padding: 0 12px;
+    }
+
+    @media (min-width: 640px) {
+      #site-header.scrolled {
+        padding: 0 20px;
+      }
+    }
+
+    #site-nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 0;
+      border-radius: 9999px;
+      background: transparent;
+      border: 1px solid transparent;
+      box-shadow: 0 0 0 rgba(15, 23, 42, 0);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #site-header.scrolled #site-nav {
+      max-width: 960px;
+      padding: 10px 18px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    @media (max-width: 479px) {
+      #site-header.scrolled #site-nav {
+        padding: 8px 12px;
+      }
+    }
+
+    #nav-brand-text {
+      color: #FFFFFF;
+      transition: color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #site-header.scrolled #nav-brand-text {
+      color: #1f2937;
+    }
+
+    #site-header .nav-link {
+      color: rgba(255, 255, 255, 0.85);
+      transition: color 0.3s ease;
+    }
+
+    #site-header .nav-link:hover,
+    #site-header .nav-link.is-active {
+      color: #FFFFFF;
+    }
+
+    #site-header.scrolled .nav-link {
+      color: rgba(31, 41, 55, 0.8);
+    }
+
+    #site-header.scrolled .nav-link:hover,
+    #site-header.scrolled .nav-link.is-active {
+      color: #1f2937;
+    }
+
+    /* Navbar sliding pill */
+    #nav-pill {
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      transition:
+        transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        width 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+        opacity 200ms ease,
+        background-color 350ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #site-header.scrolled #nav-pill {
+      background: rgba(15, 82, 87, 0.12);
+    }
+
+    /* Scroll reveal initial state for non-GSAP fallback (transform + opacity only) */
+    .js-fallback .reveal-block,
+    .js-fallback .reveal-card {
+      opacity: 0;
+      transform: translate3d(0, 24px, 0);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .js-fallback .reveal-block.is-visible,
+    .js-fallback .reveal-card.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* Ultra-thin top scroll progress bar (GPU scaleX only) */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 60;
+      background: linear-gradient(90deg, #0F5257 0%, #0B7E74 65%, #62C04E 100%);
+      transform-origin: 0% 50%;
+      transform: scaleX(0);
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    /* Lenis smooth scroll baseline */
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+
+    .lenis.lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+
+    .lenis.lenis-stopped {
+      overflow: hidden;
+    }
+
+    /* Modal transitions */
+    #project-modal {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 220ms ease;
+    }
+
+    #project-modal.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    #project-modal-panel {
+      transform: translateY(20px) scale(0.96);
+      transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #project-modal.is-open #project-modal-panel {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Crisp Pixel-Art Hero Background + Atmospheric Layers */
+    .hero-bg-art {
+      image-rendering: -moz-crisp-edges;
+      image-rendering: -webkit-crisp-edges;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .hero-scrim-left {
+      background: linear-gradient(96deg,
+          rgba(7, 29, 36, 0.88) 0%,
+          rgba(10, 38, 46, 0.62) 38%,
+          rgba(12, 48, 56, 0.24) 68%,
+          rgba(8, 24, 30, 0.12) 100%);
+    }
+
+    .hero-vignette {
+      background: radial-gradient(ellipse 88% 82% at 54% 46%,
+          rgba(0, 0, 0, 0) 42%,
+          rgba(5, 20, 26, 0.62) 100%);
+    }
+
+    @keyframes moteDrift {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.75);
+        opacity: 0;
+      }
+
+      18% {
+        opacity: var(--mote-opacity, 0.65);
+      }
+
+      55% {
+        transform: translate3d(var(--mote-drift-x, 18px), -72px, 0) scale(1.1);
+        opacity: var(--mote-opacity, 0.52);
+      }
+
+      85% {
+        opacity: var(--mote-opacity, 0.28);
+      }
+
+      100% {
+        transform: translate3d(calc(var(--mote-drift-x, 18px) * -0.45), -148px, 0) scale(0.7);
+        opacity: 0;
+      }
+    }
+
+    .hero-mote {
+      position: absolute;
+      border-radius: 9999px;
+      pointer-events: none;
+      will-change: transform, opacity;
+      animation: moteDrift var(--mote-dur, 9s) var(--mote-delay, 0s) ease-in-out infinite;
+    }
+
+    /* Hero character soft drop shadow */
+    .hero-char-shadow {
+      filter: drop-shadow(0 28px 34px rgba(0, 20, 24, 0.56)) drop-shadow(0 8px 16px rgba(15, 82, 87, 0.34));
+    }
+
+    /* Seamless dual-layer Hero wave loop */
+    @keyframes heroWaveSlide {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes heroWaveSlideReverse {
+      0% {
+        transform: translate3d(-50%, 0, 0);
+      }
+
+      100% {
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .hero-wave-svg {
+      display: block;
+      width: 200%;
+      max-width: none;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .hero-wave-back {
+      animation: heroWaveSlideReverse 20s linear infinite;
+    }
+
+    .hero-wave-front {
+      animation: heroWaveSlide 14s linear infinite;
+    }
+
+    /* Respect reduced motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      #preloader {
+        display: none !important;
+      }
+
+      .animate-orbit-slow,
+      .animate-twinkle,
+      .hero-bob-fallback,
+      .hero-mote,
+      .hero-wave-back,
+      .hero-wave-front {
+        animation: none !important;
+      }
+
+      .bio-word {
+        color: #1B1C19 !important;
+      }
+
+      .reveal-block,
+      .reveal-card {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .tilt-card:hover,
+      .btn-squish:hover,
+      .btn-squish:active {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body
+  class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased selection:bg-leaf-green selection:text-on-leaf-green">
+
+  <!-- Top Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Piece-Assembly Preloader with Circular Mask Reveal -->
+  <div id="preloader"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-light-primary text-light-on-primary"
+    aria-hidden="true">
+    <div class="flex items-center gap-3">
+      <div
+        class="preloader-a w-14 h-14 rounded-2xl bg-leaf-green text-on-leaf-green flex items-center justify-center font-display text-[32px] font-extrabold shadow-xl">
+        G
+      </div>
+      <div class="preloader-b flex items-baseline gap-1.5">
+        <span class="font-display text-[34px] font-extrabold tracking-tight text-light-on-primary">ilang</span>
+        <span class="w-3 h-3 rounded-full bg-sparkle-gold inline-block"></span>
+      </div>
+    </div>
+    <p class="mt-4 font-mono text-label-sm tracking-widest uppercase text-light-on-primary-container/75">Loading
+      Portfolio...</p>
+  </div>
+
+  <!-- 1. Morphing Liquid Glass Navbar -->
+  <header id="site-header" class="fixed z-40">
+    <nav id="site-nav" aria-label="Primary navigation" class="flex items-center justify-between gap-2">
+      <a href="#hero" class="flex items-center gap-2 py-0.5 rounded-full shrink-0 group">
+        <span
+          class="w-8 h-8 rounded-full bg-skill-teal text-on-deep-teal font-display text-title-md flex items-center justify-center shadow-sm transition-transform duration-300 ease-squish-press group-hover:scale-110 group-hover:-rotate-6">G</span>
+        <span id="nav-brand-text" class="font-display text-[16px] sm:text-title-md font-bold">gilang.dev</span>
+      </a>
+
+      <!-- Sliding Active Pill Nav Links -->
+      <div id="nav-links-wrap" class="relative flex items-center gap-0.5 sm:gap-1 md:gap-2 p-1 rounded-full">
+        <div id="nav-pill" class="absolute top-1 bottom-1 left-0 rounded-full pointer-events-none opacity-0"
+          aria-hidden="true"></div>
+        <a href="#about" data-nav-target="about"
+          class="nav-link relative z-10 px-2 sm:px-3.5 md:px-4 py-1.5 rounded-full font-label text-[12.5px] sm:text-label-lg">About</a>
+        <a href="#skills" data-nav-target="skills"
+          class="nav-link relative z-10 px-2 sm:px-3.5 md:px-4 py-1.5 rounded-full font-label text-[12.5px] sm:text-label-lg">Skills</a>
+        <a href="#projects" data-nav-target="projects"
+          class="nav-link relative z-10 px-2 sm:px-3.5 md:px-4 py-1.5 rounded-full font-label text-[12.5px] sm:text-label-lg">Projects</a>
+        <a href="#contact" data-nav-target="contact"
+          class="nav-link relative z-10 px-2 sm:px-3.5 md:px-4 py-1.5 rounded-full font-label text-[12.5px] sm:text-label-lg">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section (Crisp Pixel-Art Room + Atmospheric Effects + Enlarged Chibi Cutout) -->
+    <section id="hero"
+      class="relative bg-light-primary pt-20 pb-20 md:pt-24 md:pb-24 overflow-hidden min-h-[520px] lg:min-h-[600px] flex items-center">
+      <!-- Full-width Crisp Pixel-Art Background with Parallax Room -->
+      <img id="hero-bg" src="assets/background.png" alt="" aria-hidden="true"
+        class="hero-bg-art absolute -top-20 left-0 w-full h-[calc(100%+120px)] object-cover object-center pointer-events-none">
+      <!-- Atmospheric Scrim (Left dark-slate gradient for crisp text contrast) -->
+      <div class="hero-scrim-left absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <!-- Top gradient for navbar legibility before scroll -->
+      <div
+        class="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#071a20]/60 to-transparent pointer-events-none"
+        aria-hidden="true"></div>
+      <!-- Soft Edge Vignette -->
+      <div class="hero-vignette absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+      <!-- Floating Light / Dust Motes -->
+      <div id="hero-motes" class="absolute inset-0 overflow-hidden pointer-events-none z-[5]" aria-hidden="true"></div>
+
+      <div
+        class="max-w-container w-full mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center relative z-10">
+        <!-- Left Copy & CTAs -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-5 pb-4 md:pb-14">
+          <span
+            class="hero-intro inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/12 backdrop-blur-md border border-light-on-primary-container/25 font-mono text-label-sm text-leaf-green-glow">
+            <span class="w-2 h-2 rounded-full bg-leaf-green animate-pulse" aria-hidden="true"></span>
+            Available for freelance &amp; collabs
+          </span>
+
+          <h1 class="hero-intro font-display text-display-lg-mobile md:text-display-lg text-light-surface text-balance">
+            Hi, I’m <span class="text-leaf-green-glow">Gilang</span>
+          </h1>
+
+          <p
+            class="hero-intro font-body text-body-md sm:text-body-lg text-light-on-primary-container/90 max-w-prose text-pretty">
+            I’m a Front-end Developer who turns playful ideas into snappy, tactile, and joyful web interfaces—mixing
+            clean code with lively motion.
+          </p>
+
+          <div class="hero-intro flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#projects"
+              class="btn-squish inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-skill-teal bg-skill-teal hover:bg-[#0e9488] text-on-deep-teal font-label text-label-lg shadow-lg hover:shadow-xl">
+              <span>See My Work</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="#contact"
+              class="btn-squish inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full border border-light-on-primary-container/40 bg-light-surface-container-lowest/10 backdrop-blur-md hover:bg-light-surface-container-lowest/20 text-light-surface font-label text-label-lg">
+              <span>Get in Touch</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Main Chibi Character (enlarged ~40% on desktop, raised ~28px, tucked cleanly behind animated wave) -->
+        <div
+          id="hero-char-parallax"
+          class="lg:col-span-6 relative z-10 flex justify-center lg:justify-end items-end self-end -mb-[76px] sm:-mb-[88px] md:-mb-[102px] lg:-mb-[124px] xl:-mb-[136px] lg:-mt-12 lg:pr-0 will-change-transform">
+          <div class="relative hero-char-wrap sticker-wiggle">
+            <!-- Subtle decorative sparkles -->
+            <span
+              class="animate-twinkle absolute top-10 left-6 text-sparkle-gold text-2xl pointer-events-none select-none z-10"
+              aria-hidden="true">✦</span>
+            <span
+              class="animate-twinkle absolute top-20 right-8 text-leaf-green-glow text-base pointer-events-none select-none z-10"
+              style="animation-delay: 0.9s;" aria-hidden="true">✦</span>
+
+            <img id="hero-character" src="assets/char-cutout.png" alt="Gilang chibi character" width="736" height="736"
+              class="hero-bob-fallback hero-char-shadow w-72 sm:w-80 md:w-[390px] lg:w-[515px] xl:w-[540px] max-w-none h-auto object-contain select-none">
+          </div>
+        </div>
+      </div>
+
+      <!-- Seamless Dual-Layer Animated Off-White Wave Divider -->
+      <div
+        class="absolute -bottom-px left-0 right-0 z-20 w-full h-[88px] sm:h-[108px] md:h-[144px] overflow-hidden leading-none pointer-events-none"
+        aria-hidden="true">
+        <!-- Back wave: semi-transparent off-white, slightly higher, drifting slowly right -->
+        <div class="absolute inset-0 overflow-hidden">
+          <svg class="hero-wave-svg hero-wave-back" viewBox="0 0 2880 140" preserveAspectRatio="none">
+            <path
+              d="M0,48 C180,48 180,16 360,16 C540,16 540,74 720,74 C900,74 900,26 1080,26 C1260,26 1260,48 1440,48 C1620,48 1620,16 1800,16 C1980,16 1980,74 2160,74 C2340,74 2340,26 2520,26 C2700,26 2700,48 2880,48 L2880,140 L0,140 Z"
+              fill="#FBF9F4" fill-opacity="0.4"></path>
+          </svg>
+        </div>
+        <!-- Front wave: solid off-white matching #about seamlessly, drifting gently left -->
+        <div class="absolute inset-0 overflow-hidden">
+          <svg class="hero-wave-svg hero-wave-front" viewBox="0 0 2880 140" preserveAspectRatio="none">
+            <path
+              d="M0,72 C180,72 180,32 360,32 C540,32 540,98 720,98 C900,98 900,44 1080,44 C1260,44 1260,72 1440,72 C1620,72 1620,32 1800,32 C1980,32 1980,98 2160,98 C2340,98 2340,44 2520,44 C2700,44 2700,72 2880,72 L2880,140 L0,140 Z"
+              fill="#FBF9F4"></path>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About Section -->
+    <section id="about" class="pt-10 pb-16 md:pt-12 md:pb-section bg-light-surface">
+      <div class="max-w-container mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Circular Mascot Portrait with Orbiting Ring & Badge -->
+        <div class="lg:col-span-5 flex justify-center reveal-block">
+          <div class="relative w-72 h-72 md:w-80 md:h-80 flex items-center justify-center">
+            <div
+              class="absolute inset-0 rounded-full border-2 border-dashed border-deep-teal/30 animate-orbit-slow pointer-events-none"
+              aria-hidden="true"></div>
+
+            <img src="gilang_creative_frontend_portfolio/images/image_1.png"
+              alt="Gilang chibi character sitting calmly with a warm mug and small laptop"
+              class="w-60 h-60 md:w-[272px] md:h-[272px] object-cover rounded-full sticker-cutout sticker-wiggle">
+
+            <div
+              class="px-4 py-1.5 rounded-full bg-skill-orange-soft text-skill-orange border-2 border-light-surface-container-lowest shadow-md absolute -bottom-1 right-4 -rotate-3 transition-transform duration-300 ease-squish-press hover:rotate-2 hover:scale-105">
+              <span class="font-mono text-label-sm">MALANG • ID</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Storytelling Bio (Scroll-Linked Text Color Reveal) -->
+        <div class="lg:col-span-7 flex flex-col gap-6 reveal-block">
+          <div
+            class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-skill-teal-soft text-skill-teal">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span class="font-mono text-label-sm">ABOUT ME</span>
+          </div>
+
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Crafting interfaces with <span class="text-deep-teal">soul &amp; bounce.</span>
+          </h2>
+
+          <p id="scroll-reveal-bio"
+            class="font-body text-[17px] md:text-body-lg max-w-prose text-pretty leading-[1.75]">
+            <span class="bio-word is-lit">Started</span>
+            <span class="bio-word is-lit">out</span>
+            <span class="bio-word">building</span>
+            <span class="bio-word">colorful</span>
+            <span class="bio-word">campus</span>
+            <span class="bio-word">event</span>
+            <span class="bio-word">sites</span>
+            <span class="bio-word">and</span>
+            <span class="bio-word">student-org</span>
+            <span class="bio-word">portals</span>
+            <span class="bio-word">in</span>
+            <span class="bio-word">Indonesia—</span>
+            <span class="bio-word">where</span>
+            <span class="bio-word">I</span>
+            <span class="bio-word">learned</span>
+            <span class="bio-word">that</span>
+            <span class="bio-word">great</span>
+            <span class="bio-word">frontend</span>
+            <span class="bio-word">engineering</span>
+            <span class="bio-word">is</span>
+            <span class="bio-word">equal</span>
+            <span class="bio-word">parts</span>
+            <span class="bio-word">solid</span>
+            <span class="bio-word">architecture</span>
+            <span class="bio-word">and</span>
+            <span class="bio-word">human</span>
+            <span class="bio-word">warmth.</span>
+          </p>
+
+          <blockquote
+            class="pl-5 border-l-4 border-leaf-green italic font-body text-title-md text-light-on-surface-variant">
+            “Good UI should feel like a friendly high-five, never a cold spreadsheet.”
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Skills / Core Pillars Section -->
+    <section id="skills" class="py-16 md:py-section bg-light-surface">
+      <div class="max-w-container mx-auto px-5 md:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-block">
+          <div class="flex flex-col gap-3">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+              Core <span class="text-deep-teal">Pillars &amp; Stack</span>
+            </h2>
+            <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant max-w-prose">
+              Four elemental strengths I bring to every product team.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3 self-start md:self-auto">
+            <img src="gilang_creative_frontend_portfolio/images/image_2.png"
+              alt="Gilang chibi character giving a friendly thumbs-up"
+              class="w-24 h-24 object-cover rounded-full sticker-cutout sticker-wiggle -rotate-3">
+            <span
+              class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant shadow-sm font-mono text-label-sm text-light-on-surface rotate-2">
+              Tested in production!
+            </span>
+          </div>
+        </div>
+
+        <!-- 4-Column Staggered Elemental Grid -->
+        <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-start">
+          <!-- Pillar 1: Orange -->
+          <article
+            class="reveal-card tilt-card tilt-card-left skill-card-orange p-6 rounded-2xl bg-light-surface-container-lowest border-2 border-light-outline-variant shadow-ambient">
+            <div
+              class="w-14 h-14 rounded-xl bg-skill-orange-soft text-skill-orange flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;"
+                aria-hidden="true">bolt</span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface mb-2">Interactive Motion</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant mb-4">
+              Spring physics, scroll choreography, and tactile micro-interactions.
+            </p>
+            <span
+              class="inline-block px-3 py-1 rounded-full bg-skill-orange-soft text-skill-orange font-mono text-label-sm">GSAP
+              • Framer</span>
+          </article>
+
+          <!-- Pillar 2: Brown (staggered down on desktop) -->
+          <article
+            class="reveal-card lg:mt-8 tilt-card tilt-card-right skill-card-brown p-6 rounded-2xl bg-light-surface-container-lowest border-2 border-light-outline-variant shadow-ambient">
+            <div
+              class="w-14 h-14 rounded-xl bg-skill-brown-soft text-skill-brown flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;"
+                aria-hidden="true">architecture</span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface mb-2">Component Systems</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant mb-4">
+              Accessible, token-driven UI kits built for speed and consistency.
+            </p>
+            <span
+              class="inline-block px-3 py-1 rounded-full bg-skill-brown-soft text-skill-brown font-mono text-label-sm">React
+              • Tailwind</span>
+          </article>
+
+          <!-- Pillar 3: Teal (staggered slightly up) -->
+          <article
+            class="reveal-card lg:-mt-2 tilt-card tilt-card-left skill-card-teal p-6 rounded-2xl bg-light-surface-container-lowest border-2 border-light-outline-variant shadow-ambient">
+            <div class="w-14 h-14 rounded-xl bg-skill-teal-soft text-skill-teal flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;"
+                aria-hidden="true">palette</span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface mb-2">Creative UI Craft</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant mb-4">
+              Playful layouts, SVG waves, and expressive typography systems.
+            </p>
+            <span
+              class="inline-block px-3 py-1 rounded-full bg-skill-teal-soft text-skill-teal font-mono text-label-sm">Figma
+              • SVG</span>
+          </article>
+
+          <!-- Pillar 4: Blue (staggered down) -->
+          <article
+            class="reveal-card lg:mt-6 tilt-card tilt-card-right skill-card-blue p-6 rounded-2xl bg-light-surface-container-lowest border-2 border-light-outline-variant shadow-ambient">
+            <div class="w-14 h-14 rounded-xl bg-skill-blue-soft text-skill-blue flex items-center justify-center mb-5">
+              <span class="material-symbols-outlined text-[30px]" style="font-variation-settings: 'FILL' 1;"
+                aria-hidden="true">speed</span>
+            </div>
+            <h3 class="font-title text-title-lg text-light-on-surface mb-2">Web Performance</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant mb-4">
+              Crisp Core Web Vitals, semantic HTML, and zero-jank rendering.
+            </p>
+            <span
+              class="inline-block px-3 py-1 rounded-full bg-skill-blue-soft text-skill-blue font-mono text-label-sm">Next.js
+              • TS</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Selected Works / Projects (Full-Bleed Deep Teal Wave Band) -->
+    <section id="projects" class="relative bg-deep-teal text-on-deep-teal pt-24 pb-28 md:pt-28 md:pb-32">
+      <!-- Top Wave Divider -->
+      <div class="absolute top-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none"
+        aria-hidden="true">
+        <svg class="w-full h-14 md:h-20 block" viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,42 C1160,96 840,10 540,56 C280,96 120,38 0,62 Z" fill="#FBF9F4"></path>
+        </svg>
+      </div>
+
+      <div class="max-w-container mx-auto px-5 md:px-8 pt-6 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal-block">
+          <div>
+            <span
+              class="inline-block px-3.5 py-1 rounded-full bg-leaf-green text-on-leaf-green font-mono text-label-sm mb-3 -rotate-1">SELECTED
+              WORKS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-deep-teal text-balance">
+              Things I’ve <span class="text-leaf-green-glow">built &amp; shipped</span>
+            </h2>
+          </div>
+          <p class="font-body text-body-md text-light-on-primary-container max-w-md">
+            A mix of student-org platforms, interactive playgrounds, and real-time web apps. Click any card for details.
+          </p>
+        </div>
+
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+          <!-- Project 1 -->
+          <button type="button" data-project="karsa"
+            class="reveal-card project-card tilt-card tilt-card-left group text-left flex flex-col rounded-2xl bg-light-surface-container-lowest text-light-on-surface p-4 shadow-ambient-lg cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-leaf-green-glow">
+            <div class="relative mb-4 overflow-hidden rounded-xl w-full">
+              <img src="gilang_creative_frontend_portfolio/images/image_3.png" alt="Karsa Student Hub web app mockup"
+                class="w-full h-48 object-cover transition-transform duration-500 ease-card-hover group-hover:scale-105">
+              <span
+                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-leaf-green text-on-leaf-green font-mono text-label-sm shadow-sm">LIVE</span>
+            </div>
+            <div class="px-2 pb-2 flex flex-col flex-1 justify-between gap-4 w-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Karsa Student Hub</h3>
+                  <span
+                    class="material-symbols-outlined text-[20px] text-deep-teal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                    aria-hidden="true">north_east</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Event discovery &amp; registration portal for 1,200+ university members.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1 rounded-full bg-skill-teal-soft text-skill-teal font-mono text-label-sm">Next.js</span>
+                <span
+                  class="px-3 py-1 rounded-full bg-skill-orange-soft text-skill-orange font-mono text-label-sm">Tailwind</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Project 2 -->
+          <button type="button" data-project="bouncy"
+            class="reveal-card project-card tilt-card tilt-card-right group text-left flex flex-col rounded-2xl bg-light-surface-container-lowest text-light-on-surface p-4 shadow-ambient-lg cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-leaf-green-glow">
+            <div class="relative mb-4 overflow-hidden rounded-xl w-full">
+              <img src="gilang_creative_frontend_portfolio/images/image_4.png"
+                alt="Bouncy UI Motion Kit playground mockup"
+                class="w-full h-48 object-cover transition-transform duration-500 ease-card-hover group-hover:scale-105">
+              <span
+                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sparkle-gold text-on-leaf-green font-mono text-label-sm shadow-sm">CASE
+                STUDY</span>
+            </div>
+            <div class="px-2 pb-2 flex flex-col flex-1 justify-between gap-4 w-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <h3 class="font-title text-title-lg text-light-on-surface">Bouncy UI Kit</h3>
+                  <span
+                    class="material-symbols-outlined text-[20px] text-deep-teal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                    aria-hidden="true">north_east</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Interactive spring-physics component library with live curve tuning.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1 rounded-full bg-skill-blue-soft text-skill-blue font-mono text-label-sm">React</span>
+                <span class="px-3 py-1 rounded-full bg-skill-brown-soft text-skill-brown font-mono text-label-sm">Framer
+                  Motion</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Project 3 -->
+          <button type="button" data-project="temannote"
+            class="reveal-card project-card tilt-card tilt-card-left group text-left flex flex-col rounded-2xl bg-light-surface-container-lowest text-light-on-surface p-4 shadow-ambient-lg cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-leaf-green-glow">
+            <div class="relative mb-4 overflow-hidden rounded-xl w-full">
+              <img src="gilang_creative_frontend_portfolio/images/image_5.png"
+                alt="TemanNote collaborative whiteboard mockup"
+                class="w-full h-48 object-cover transition-transform duration-500 ease-card-hover group-hover:scale-105">
+              <span
+                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-leaf-green text-on-leaf-green font-mono text-label-sm shadow-sm">LIVE</span>
+            </div>
+            <div class="px-2 pb-2 flex flex-col flex-1 justify-between gap-4 w-full">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <h3 class="font-title text-title-lg text-light-on-surface">TemanNote Canvas</h3>
+                  <span
+                    class="material-symbols-outlined text-[20px] text-deep-teal transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
+                    aria-hidden="true">north_east</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant">
+                  Real-time sticky-note whiteboard for remote design sprints and study groups.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-3 py-1 rounded-full bg-skill-teal-soft text-skill-teal font-mono text-label-sm">TypeScript</span>
+                <span
+                  class="px-3 py-1 rounded-full bg-skill-orange-soft text-skill-orange font-mono text-label-sm">WebSockets</span>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Wave Divider -->
+      <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none"
+        aria-hidden="true">
+        <svg class="w-full h-14 md:h-20 block" viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path d="M0,48 C300,98 620,10 960,62 C1180,94 1340,38 1440,52 L1440,100 L0,100 Z" fill="#FBF9F4"></path>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 6. Contact / Send a Message -->
+    <section id="contact" class="py-16 md:py-section bg-light-surface">
+      <div class="max-w-3xl mx-auto px-5 md:px-8">
+        <!-- Heading framed with peeking chibi sticker -->
+        <div class="relative flex flex-col items-center text-center mb-10 reveal-block">
+          <img src="gilang_creative_frontend_portfolio/images/contact_chibi.png"
+            alt="Gilang chibi character peeking curiously over the edge above the contact form"
+            class="w-28 h-28 object-cover object-[50%_18%] rounded-full sticker-cutout sticker-wiggle mb-4 rotate-2">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">
+            Let’s build something <span class="text-deep-teal">fun together!</span>
+          </h2>
+          <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant max-w-prose mt-2">
+            Have an idea, freelance project, or just want to say halo? Drop a note below.
+          </p>
+        </div>
+
+        <!-- Centered Rounded Form Card -->
+        <form id="contact-form"
+          class="reveal-block p-6 sm:p-8 md:p-10 rounded-2xl bg-light-surface-container-lowest border-2 border-light-outline-variant shadow-ambient-lg flex flex-col gap-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-lg text-light-on-surface">Name</span>
+              <input type="text" name="name" required placeholder="Your name"
+                class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border-2 border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-deep-teal focus:bg-light-surface-container-lowest focus:ring-2 focus:ring-deep-teal/20 outline-none transition-colors">
+            </label>
+
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-lg text-light-on-surface">Email</span>
+              <input type="email" name="email" required placeholder="you@domain.com"
+                class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border-2 border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-deep-teal focus:bg-light-surface-container-lowest focus:ring-2 focus:ring-deep-teal/20 outline-none transition-colors">
+            </label>
+          </div>
+
+          <label class="flex flex-col gap-2">
+            <span class="font-label text-label-lg text-light-on-surface">Message</span>
+            <textarea name="message" rows="4" required placeholder="Tell me about your project or idea..."
+              class="w-full px-4 py-3 rounded-md bg-light-surface-container-low border-2 border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/70 focus:border-deep-teal focus:bg-light-surface-container-lowest focus:ring-2 focus:ring-deep-teal/20 outline-none resize-none transition-colors"></textarea>
+          </label>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+            <p id="form-feedback" class="inline-flex items-center gap-2 font-body text-body-md text-skill-teal hidden"
+              role="status" aria-live="polite">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+              <span>Message sent! Gilang will reply within 24 hours.</span>
+            </p>
+            <button id="submit-btn" type="submit"
+              class="btn-squish ml-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-deep-teal hover:bg-[#0d6268] text-on-deep-teal font-label text-label-lg shadow-lg hover:shadow-xl disabled:opacity-70">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+              <span>Send Message</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Floating Footer over Deep Teal Strip -->
+  <footer class="relative pt-10 pb-10 bg-light-primary text-light-on-primary mt-8">
+    <div class="max-w-5xl mx-auto px-5 md:px-8">
+      <div
+        class="p-6 md:p-8 rounded-2xl bg-light-surface-container-lowest text-light-on-surface shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3.5">
+          <span
+            class="w-11 h-11 rounded-full bg-deep-teal text-on-deep-teal font-display text-title-lg flex items-center justify-center shrink-0">G</span>
+          <div>
+            <p class="font-title text-title-md text-light-on-surface">Gilang Ardhi</p>
+            <p class="font-body text-body-md text-light-on-surface-variant">Malang, Indonesia • hi@gilang.dev</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#projects" aria-label="View projects"
+            class="btn-squish inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-deep-teal hover:border-deep-teal hover:text-on-deep-teal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">code</span>
+          </a>
+          <a href="#about" aria-label="About Gilang"
+            class="btn-squish inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-deep-teal hover:border-deep-teal hover:text-on-deep-teal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">work</span>
+          </a>
+          <a href="mailto:hi@gilang.dev" aria-label="Email Gilang"
+            class="btn-squish inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-deep-teal hover:border-deep-teal hover:text-on-deep-teal">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+          </a>
+        </div>
+      </div>
+      <p class="text-center mt-6 font-mono text-label-sm text-light-on-primary-container/60">
+        © <span id="year">2026</span> Gilang Ardhi — Built with playful motion &amp; clean code.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Preview Modal -->
+  <div id="project-modal"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-light-primary/70 backdrop-blur-sm"
+    role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div id="project-modal-panel"
+      class="relative w-full max-w-2xl rounded-2xl bg-light-surface-container-lowest text-light-on-surface shadow-2xl overflow-hidden border-2 border-light-outline-variant max-h-[90vh] flex flex-col">
+      <button id="modal-close" type="button" aria-label="Close project details"
+        class="btn-squish absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-light-surface-container-lowest/90 backdrop-blur border border-light-outline-variant text-light-on-surface flex items-center justify-center shadow-md hover:bg-deep-teal hover:text-on-deep-teal hover:border-deep-teal">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+
+      <div class="overflow-y-auto">
+        <div class="relative w-full h-56 sm:h-64 overflow-hidden bg-light-surface-container">
+          <img id="modal-image" src="" alt="" class="w-full h-full object-cover">
+          <span id="modal-badge"
+            class="absolute bottom-4 left-5 px-3.5 py-1 rounded-full font-mono text-label-sm shadow-sm"></span>
+        </div>
+
+        <div class="p-6 sm:p-8 flex flex-col gap-4">
+          <h3 id="modal-title" class="font-headline text-headline-md text-light-on-surface"></h3>
+          <p id="modal-desc" class="font-body text-body-md text-light-on-surface-variant leading-relaxed"></p>
+
+          <ul id="modal-highlights" class="space-y-2 pt-1"></ul>
+
+          <div id="modal-tags" class="flex flex-wrap gap-2 pt-2"></div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-light-outline-variant/60">
+            <a href="#contact" id="modal-cta"
+              class="btn-squish inline-flex items-center gap-2 px-6 py-3 rounded-full bg-deep-teal hover:bg-[#0d6268] text-on-deep-teal font-label text-label-lg shadow-md">
+              <span>Ask About This Project</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <button type="button" id="modal-dismiss"
+              class="btn-squish px-5 py-3 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-container">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 1. Preloader circular mask reveal
+      const preloader = document.getElementById('preloader');
+      function hidePreloader() {
+        if (!preloader || preloader.classList.contains('is-done')) return;
+        preloader.classList.add('is-done');
+        setTimeout(() => {
+          preloader.setAttribute('hidden', '');
+        }, 850);
+      }
+
+      if (prefersReducedMotion) {
+        hidePreloader();
+      } else {
+        window.addEventListener('load', () => {
+          setTimeout(hidePreloader, 520);
+        });
+        // Safety fallback so slow CDN never traps user
+        setTimeout(hidePreloader, 1600);
+      }
+
+      // 2. Morph Liquid Glass Navbar + Sliding Active Pill + Scroll Progress
+      const siteHeader = document.getElementById('site-header');
+      const siteNav = document.getElementById('site-nav');
+      const heroSection = document.getElementById('hero');
+      const progressBar = document.getElementById('scroll-progress');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+      const navPill = document.getElementById('nav-pill');
+      const navTargets = navLinks.map((link) => document.getElementById(link.dataset.navTarget));
+      let activeNavLink = navLinks[0] || null;
+      let lenisInstance = null;
+      let gsapProgressActive = false;
+
+      function movePillTo(linkEl) {
+        if (!navPill || !linkEl) return;
+        activeNavLink = linkEl;
+        navPill.style.width = `${linkEl.offsetWidth}px`;
+        navPill.style.transform = `translateX(${linkEl.offsetLeft}px)`;
+        navPill.style.opacity = '1';
+        navLinks.forEach((l) => {
+          const isCurrent = l === linkEl;
+          l.classList.toggle('is-active', isCurrent);
+          l.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+        });
+      }
+
+      function scrollToTarget(targetEl) {
+        if (!targetEl) return;
+        if (lenisInstance) {
+          lenisInstance.start();
+          lenisInstance.scrollTo(targetEl, { offset: -72, duration: 1.0, force: true });
+        } else {
+          targetEl.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const targetEl = document.getElementById(href.slice(1));
+          if (!targetEl) return;
+          e.preventDefault();
+          if (anchor.classList.contains('nav-link')) movePillTo(anchor);
+          scrollToTarget(targetEl);
+        });
+      });
+
+      function updateScrollProgress() {
+        if (!progressBar || gsapProgressActive) return;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+        progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+      }
+
+      function updateNavAndHeader() {
+        const scrollY = window.scrollY;
+        if (siteHeader) {
+          siteHeader.classList.toggle('scrolled', scrollY > 40);
+        }
+        updateScrollProgress();
+
+        // Determine active section based on scroll position
+        const probe = 180;
+        let currentIdx = 0;
+        navTargets.forEach((sec, idx) => {
+          if (sec && sec.getBoundingClientRect().top <= probe) {
+            currentIdx = idx;
+          }
+        });
+        // If scrolled all the way to bottom, highlight Contact
+        if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40) {
+          currentIdx = navTargets.length - 1;
+        }
+        if (navLinks[currentIdx]) {
+          movePillTo(navLinks[currentIdx]);
+        }
+      }
+
+      window.addEventListener('scroll', updateNavAndHeader, { passive: true });
+      window.addEventListener('resize', () => {
+        if (activeNavLink) movePillTo(activeNavLink);
+      });
+      if (siteNav) {
+        siteNav.addEventListener('transitionend', () => {
+          if (activeNavLink) movePillTo(activeNavLink);
+        });
+      }
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => {
+          updateNavAndHeader();
+        });
+      }
+      updateNavAndHeader();
+
+      // 2b. Spawn soft floating dust motes / light particles in Hero room
+      const motesContainer = document.getElementById('hero-motes');
+      if (motesContainer && !prefersReducedMotion) {
+        const moteColors = [
+          'rgba(254, 243, 199, 0.85)', // warm desk-lamp light
+          'rgba(167, 243, 208, 0.72)', // soft mint/aquarium glow
+          'rgba(224, 247, 249, 0.75)', // soft window light
+        ];
+        const frag = document.createDocumentFragment();
+        const totalMotes = 24;
+        for (let i = 0; i < totalMotes; i++) {
+          const mote = document.createElement('span');
+          const size = (2 + Math.random() * 3.5).toFixed(1);
+          const left = (4 + Math.random() * 92).toFixed(1);
+          const top = (24 + Math.random() * 72).toFixed(1);
+          const dur = (7 + Math.random() * 7).toFixed(1);
+          const delay = (-Math.random() * 10).toFixed(1);
+          const driftX = (Math.random() * 36 - 18).toFixed(0);
+          const opacity = (0.3 + Math.random() * 0.45).toFixed(2);
+          const color = moteColors[i % moteColors.length];
+
+          mote.className = 'hero-mote';
+          mote.style.width = `${size}px`;
+          mote.style.height = `${size}px`;
+          mote.style.left = `${left}%`;
+          mote.style.top = `${top}%`;
+          mote.style.background = color;
+          mote.style.boxShadow = `0 0 ${Math.round(size * 3)}px ${color}`;
+          mote.style.setProperty('--mote-dur', `${dur}s`);
+          mote.style.setProperty('--mote-delay', `${delay}s`);
+          mote.style.setProperty('--mote-drift-x', `${driftX}px`);
+          mote.style.setProperty('--mote-opacity', opacity);
+          frag.appendChild(mote);
+        }
+        motesContainer.appendChild(frag);
+      }
+
+      // 3. GSAP + ScrollTrigger choreography (with graceful IntersectionObserver fallback)
+      const bioContainer = document.getElementById('scroll-reveal-bio');
+      const bioWords = bioContainer ? Array.from(bioContainer.querySelectorAll('.bio-word')) : [];
+
+      function initFallbackAnimations() {
+        document.documentElement.classList.add('js-fallback');
+
+        const revealEls = document.querySelectorAll('.reveal-block, .reveal-card');
+        if ('IntersectionObserver' in window && !prefersReducedMotion) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.1 });
+          revealEls.forEach((el, i) => {
+            if (el.classList.contains('reveal-card')) {
+              el.style.transitionDelay = `${(i % 4) * 80}ms`;
+            }
+            io.observe(el);
+          });
+        } else {
+          revealEls.forEach((el) => el.classList.add('is-visible'));
+        }
+
+        function onBioScroll() {
+          if (!bioContainer || !bioWords.length || prefersReducedMotion) return;
+          const rect = bioContainer.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.48)));
+          const litCount = Math.max(2, Math.round(progress * bioWords.length));
+          bioWords.forEach((w, idx) => w.classList.toggle('is-lit', idx < litCount));
+        }
+
+        window.addEventListener('scroll', onBioScroll, { passive: true });
+        onBioScroll();
+      }
+
+      function initGSAPAnimations() {
+        if (prefersReducedMotion || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+          initFallbackAnimations();
+          return;
+        }
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Optional Lenis smooth scrolling synced tightly with GSAP ticker & ScrollTrigger
+        if (typeof Lenis !== 'undefined') {
+          document.documentElement.classList.remove('scroll-smooth');
+          lenisInstance = new Lenis({
+            lerp: 0.085,
+            smoothWheel: true,
+            wheelMultiplier: 0.95,
+            touchMultiplier: 1.15,
+          });
+          lenisInstance.on('scroll', () => {
+            ScrollTrigger.update();
+            updateNavAndHeader();
+          });
+          gsap.ticker.add((time) => {
+            lenisInstance.raf(time * 1000);
+          });
+          gsap.ticker.lagSmoothing(0);
+        }
+
+        // Ultra-thin top scroll progress bar (GPU scaleX scrub)
+        if (progressBar) {
+          gsapProgressActive = true;
+          gsap.to(progressBar, {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: document.documentElement,
+              start: 'top top',
+              end: 'bottom bottom',
+              scrub: 0.15,
+            },
+          });
+        }
+
+        // Remove CSS fallback bobbing so GSAP owns hero character transform cleanly
+        const heroChar = document.getElementById('hero-character');
+        if (heroChar) {
+          heroChar.classList.remove('hero-bob-fallback');
+          gsap.to(heroChar, {
+            y: -10,
+            rotation: 1.2,
+            duration: 2.6,
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: -1,
+          });
+        }
+
+        // Multi-plane subtle Hero parallax on scroll (background vs chibi at different speeds)
+        const heroBg = document.getElementById('hero-bg');
+        if (heroBg && heroSection) {
+          gsap.to(heroBg, {
+            y: 86,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSection,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.5,
+            },
+          });
+        }
+
+        const heroCharParallax = document.getElementById('hero-char-parallax');
+        if (heroCharParallax && heroSection) {
+          gsap.to(heroCharParallax, {
+            y: 34,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: heroSection,
+              start: 'top top',
+              end: 'bottom top',
+              scrub: 0.5,
+            },
+          });
+        }
+
+        // Hero Copy Staggered Entrance (transform + opacity only)
+        gsap.from('.hero-intro', {
+          y: 24,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.08,
+          delay: 0.45,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        });
+
+        // Subtle & gentle section reveal (headings, paragraphs, blocks)
+        gsap.utils.toArray('.reveal-block').forEach((block) => {
+          gsap.from(block, {
+            y: 24,
+            opacity: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: block,
+              start: 'top 85%',
+              once: true,
+            },
+          });
+        });
+
+        // Staggered Skills / Core Pillars Cards (calm stagger 0.08)
+        const skillsCards = gsap.utils.toArray('#skills-grid .reveal-card');
+        if (skillsCards.length) {
+          gsap.from(skillsCards, {
+            y: 24,
+            opacity: 0,
+            duration: 0.85,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '#skills-grid',
+              start: 'top 85%',
+              once: true,
+            },
+          });
+        }
+
+        // Staggered Projects Cards (calm stagger 0.08)
+        const projectCards = gsap.utils.toArray('#projects-grid .reveal-card');
+        if (projectCards.length) {
+          gsap.from(projectCards, {
+            y: 24,
+            opacity: 0,
+            duration: 0.88,
+            stagger: 0.08,
+            ease: 'power3.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: '#projects-grid',
+              start: 'top 85%',
+              once: true,
+            },
+          });
+        }
+
+        // Scroll-Linked Text Highlight Reveal in About section (muted gray -> deep charcoal)
+        if (bioContainer && bioWords.length) {
+          gsap.fromTo(
+            bioWords,
+            { color: '#B4B5B0' },
+            {
+              color: '#1B1C19',
+              stagger: 0.1,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: bioContainer,
+                start: 'top 84%',
+                end: 'bottom 48%',
+                scrub: 0.5,
+              },
+            }
+          );
+        }
+
+        ScrollTrigger.refresh();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => ScrollTrigger.refresh());
+        }
+      }
+
+      if (document.readyState === 'complete') {
+        initGSAPAnimations();
+      } else {
+        window.addEventListener('load', initGSAPAnimations, { once: true });
+      }
+
+      // 4. Interactive Project Detail Modal
+      const projectData = {
+        karsa: {
+          title: 'Karsa Student Hub',
+          badge: 'LIVE',
+          badgeClass: 'bg-leaf-green text-on-leaf-green',
+          image: 'gilang_creative_frontend_portfolio/images/image_3.png',
+          alt: 'Karsa Student Hub web app mockup',
+          desc: 'A vibrant event discovery, announcement, and registration portal designed for 1,200+ university student organization members across Indonesia.',
+          highlights: [
+            'One-tap event registration with instant QR ticket generation.',
+            'Filterable calendar and member directory with responsive mobile cards.',
+            'Achieved 98+ Lighthouse performance score with clean Next.js routing.',
+          ],
+          tags: [
+            { label: 'Next.js', cls: 'bg-skill-teal-soft text-skill-teal' },
+            { label: 'Tailwind CSS', cls: 'bg-skill-orange-soft text-skill-orange' },
+            { label: 'TypeScript', cls: 'bg-skill-blue-soft text-skill-blue' },
+          ],
+        },
+        bouncy: {
+          title: 'Bouncy UI Kit',
+          badge: 'CASE STUDY',
+          badgeClass: 'bg-sparkle-gold text-on-leaf-green',
+          image: 'gilang_creative_frontend_portfolio/images/image_4.png',
+          alt: 'Bouncy UI Motion Kit playground mockup',
+          desc: 'An interactive spring-physics component playground allowing designers and engineers to tweak stiffness, damping, and bounce curves in real time.',
+          highlights: [
+            'Live curve visualizer synced directly to buttons, modals, and toggles.',
+            'Copy-ready React + Framer Motion snippets generated automatically.',
+            'Built-in reduced-motion preview mode for inclusive animation design.',
+          ],
+          tags: [
+            { label: 'React', cls: 'bg-skill-blue-soft text-skill-blue' },
+            { label: 'Framer Motion', cls: 'bg-skill-brown-soft text-skill-brown' },
+            { label: 'Storybook', cls: 'bg-skill-teal-soft text-skill-teal' },
+          ],
+        },
+        temannote: {
+          title: 'TemanNote Canvas',
+          badge: 'LIVE',
+          badgeClass: 'bg-leaf-green text-on-leaf-green',
+          image: 'gilang_creative_frontend_portfolio/images/image_5.png',
+          alt: 'TemanNote collaborative whiteboard mockup',
+          desc: 'A multiplayer sticky-note whiteboard built for remote design sprints, brainstorming rooms, and university study groups with ultra-low latency.',
+          highlights: [
+            'Smooth live cursors and instant sticky-note syncing via WebSockets.',
+            'Keyboard-friendly pan, zoom, and color-coded grouping workflows.',
+            'Offline-resilient state queue so ideas never get lost mid-sprint.',
+          ],
+          tags: [
+            { label: 'TypeScript', cls: 'bg-skill-teal-soft text-skill-teal' },
+            { label: 'WebSockets', cls: 'bg-skill-orange-soft text-skill-orange' },
+            { label: 'Canvas API', cls: 'bg-skill-blue-soft text-skill-blue' },
+          ],
+        },
+      };
+
+      const modal = document.getElementById('project-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalDismiss = document.getElementById('modal-dismiss');
+      const modalCta = document.getElementById('modal-cta');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBadge = document.getElementById('modal-badge');
+      const modalImage = document.getElementById('modal-image');
+      const modalDesc = document.getElementById('modal-desc');
+      const modalHighlights = document.getElementById('modal-highlights');
+      const modalTags = document.getElementById('modal-tags');
+
+      function openProjectModal(key) {
+        const data = projectData[key];
+        if (!data || !modal) return;
+        modalTitle.textContent = data.title;
+        modalBadge.textContent = data.badge;
+        modalBadge.className = `absolute bottom-4 left-5 px-3.5 py-1 rounded-full font-mono text-label-sm shadow-sm ${data.badgeClass}`;
+        modalImage.src = data.image;
+        modalImage.alt = data.alt;
+        modalDesc.textContent = data.desc;
+
+        modalHighlights.innerHTML = data.highlights
+          .map(
+            (item) =>
+              `<li class="flex items-start gap-2.5 font-body text-body-md text-light-on-surface">
+                 <span class="material-symbols-outlined text-[18px] text-leaf-green mt-1 shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+                 <span>${item}</span>
+               </li>`
+          )
+          .join('');
+
+        modalTags.innerHTML = data.tags
+          .map(
+            (tag) =>
+              `<span class="px-3 py-1 rounded-full font-mono text-label-sm ${tag.cls}">${tag.label}</span>`
+          )
+          .join('');
+
+        modal.removeAttribute('hidden');
+        document.body.style.overflow = 'hidden';
+        if (lenisInstance) lenisInstance.stop();
+        requestAnimationFrame(() => modal.classList.add('is-open'));
+        if (modalClose) modalClose.focus();
+      }
+
+      function closeProjectModal() {
+        if (!modal || modal.hasAttribute('hidden')) return;
+        modal.classList.remove('is-open');
+        document.body.style.overflow = '';
+        if (lenisInstance) lenisInstance.start();
+        setTimeout(() => modal.setAttribute('hidden', ''), 230);
+      }
+
+      document.querySelectorAll('[data-project]').forEach((card) => {
+        card.addEventListener('click', () => openProjectModal(card.dataset.project));
+      });
+      if (modalClose) modalClose.addEventListener('click', closeProjectModal);
+      if (modalDismiss) modalDismiss.addEventListener('click', closeProjectModal);
+      if (modalCta) {
+        modalCta.addEventListener('click', () => {
+          closeProjectModal();
+        });
+      }
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeProjectModal();
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeProjectModal();
+      });
+
+      // 5. Contact Form Interactive Feedback
+      const form = document.getElementById('contact-form');
+      const feedback = document.getElementById('form-feedback');
+      const submitBtn = document.getElementById('submit-btn');
+
+      if (form && feedback && submitBtn) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const labelSpan = submitBtn.querySelector('span:last-child');
+          submitBtn.disabled = true;
+          if (labelSpan) labelSpan.textContent = 'Sending...';
+          feedback.classList.add('hidden');
+
+          setTimeout(() => {
+            feedback.classList.remove('hidden');
+            form.reset();
+            submitBtn.disabled = false;
+            if (labelSpan) labelSpan.textContent = 'Send Message';
+            if (typeof gsap !== 'undefined' && !prefersReducedMotion) {
+              gsap.fromTo(feedback, { y: 8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'back.out(1.6)' });
+            }
+          }, 420);
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>
